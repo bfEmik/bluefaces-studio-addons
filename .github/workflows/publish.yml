@@ -1,0 +1,27 @@
+name: Publish extensions
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo snap install blender --classic
+      - run: |
+          mkdir public
+          for dir in addons/*/; do
+            sed -i -E "s/^version = \"([0-9]+\.[0-9]+)\.[0-9]+\"/version = \"\1.${GITHUB_RUN_NUMBER}\"/" "$dir/blender_manifest.toml"
+            blender --command extension build --source-dir "$dir" --output-dir public
+          done
+          blender --command extension server-generate --repo-dir=public
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
