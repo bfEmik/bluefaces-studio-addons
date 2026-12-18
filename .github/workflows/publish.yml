@@ -3,23 +3,32 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
+# one Pages deployment at a time
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - uses: actions/checkout@v4
+
       - name: Install Blender
         run: sudo snap install blender --classic
+
       - name: Build extensions and generate repository index
         run: |
           shopt -s nullglob
           mkdir -p public
 
+          # Finds add-ons in the repo root (e.g. keypose_breakdown_mel/) and in addons/*/
           manifests=( */blender_manifest.toml addons/*/blender_manifest.toml )
           if [ ${#manifests[@]} -eq 0 ]; then
             echo "No blender_manifest.toml found in the repo" >&2
@@ -29,13 +38,29 @@ jobs:
           for manifest in "${manifests[@]}"; do
             dir=$(dirname "$manifest")
             echo "::group::Building $dir"
+            # bump the patch number to the run number so Blender sees an update
             sed -i -E "s/^version = \"([0-9]+\.[0-9]+)\.[0-9]+\"/version = \"\1.${GITHUB_RUN_NUMBER}\"/" "$manifest"
             blender --command extension build --source-dir "$dir" --output-dir public
             echo "::endgroup::"
           done
 
           blender --command extension server-generate --repo-dir=public
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Show what will be published
+        run: ls -la public
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
