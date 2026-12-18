@@ -13,6 +13,5 @@ tags = ["Animation"]
 
 blender_version_min = "5.0.0"
 
-# bpy add-ons must be GPL-compatible
 license = ["SPDX:GPL-3.0-or-later"]
 copyright = ["2026 Bluefaces Studio"]
