@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "keypose_breakdown"
+version = "1.2.0"
+name = "Keypose & Breakdown Layers"
+tagline = "Build keypose and breakdown NLA layers from a source layer"
+maintainer = "Bluefaces Studio emik.hirschner@bluefaces.eu"
+type = "add-on"
+
+website = "https://github.com/bfEmik/bluefaces-studio-addons"
+
+tags = ["Animation"]
+
+blender_version_min = "5.0.0"
+
+# bpy add-ons must be GPL-compatible
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Bluefaces Studio"]
