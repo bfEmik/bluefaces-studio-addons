@@ -4,7 +4,7 @@ id = "keypose_breakdown"
 version = "1.2.0"
 name = "Keypose & Breakdown Layers"
 tagline = "Build keypose and breakdown NLA layers from a source layer"
-maintainer = "Bluefaces Studio emik.hirschner@bluefaces.eu"
+maintainer = "Bluefaces Studio <emik.hirschner@bluefaces.eu>"
 type = "add-on"
 
 website = "https://github.com/bfEmik/bluefaces-studio-addons"
