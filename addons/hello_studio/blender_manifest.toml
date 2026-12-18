@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 id = "hello_studio"
 version = "1.0.0"
-name = "Hello Studio"
+name = "Hello Gregor"
 tagline = "Test add-on for the studio repository"
 maintainer = "Bluefaces"
 type = "add-on"
