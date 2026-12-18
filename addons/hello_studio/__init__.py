@@ -2,7 +2,7 @@ import bpy
 
 class STUDIO_OT_hello(bpy.types.Operator):
     bl_idname = "studio.hello"
-    bl_label = "Hello Studio"
+    bl_label = "Hello Gregor"
 
     def execute(self, context):
         self.report({'INFO'}, "Version 1 works")
