@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "bluefaces_updater"
+version = "1.1.0"
+name = "Bluefaces Studio Updater"
+tagline = "Status bar notice when Bluefaces studio add-ons have updates"
+maintainer = "Bluefaces Studio <emik.hirschner@bluefaces.eu>"
+type = "add-on"
+
+website = "https://github.com/bfEmik/bluefaces-studio-addons"
+
+tags = ["Pipeline", "User Interface"]
+
+blender_version_min = "5.0.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Bluefaces Studio"]
+
+[permissions]
+network = "Check the studio repository for add-on updates"
+files = "Read the installed versions of studio add-ons"
